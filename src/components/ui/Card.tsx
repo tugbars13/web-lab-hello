@@ -2,12 +2,13 @@ import React from 'react';
 
 // 1. Propları tanımlıyoruz
 interface CardProps {
-  title?: string;               // Başlık (Opsiyonel)
-  children: React.ReactNode;    // İçerik (Zorunlu)
-  image?: string;               // Görsel URL'i (Opsiyonel)
-  imageAlt?: string;            // Görsel açıklaması (Opsiyonel)
-  footer?: React.ReactNode;     // Alt kısım içeriği (Opsiyonel)
-  variant?: "elevated" | "outlined" | "filled"; // Sadece bu üçü olabilir
+  title?: string;
+  children: React.ReactNode;
+  image?: string;
+  imageAlt?: string;
+  footer?: React.ReactNode;
+  variant?: "elevated" | "outlined" | "filled";
+  className?: string; // <-- KRİTİK EKLEME: Dışarıdan gelecek CSS sınıfları için
 }
 
 export default function Card({
@@ -17,7 +18,8 @@ export default function Card({
   imageAlt,
   footer,
   variant = "elevated",
-}: CardProps) { // 2. Tipi buraya bağlıyoruz
+  className = "", // <-- Varsayılan değeri boş string yapıyoruz
+}: CardProps) {
 
   const variants = {
     elevated: `bg-white dark:bg-gray-800 shadow-md hover:shadow-lg`,
@@ -26,7 +28,9 @@ export default function Card({
   };
 
   return (
-    <div className={`rounded-xl overflow-hidden transition-shadow ${variants[variant]}`}>
+    /* className={`${variants[variant]} ${className}`} kısmına dikkat! 
+       Böylece hem kendi stillerini hem de dışarıdan gelen stilleri birleştirir. */
+    <div className={`rounded-xl overflow-hidden transition-all duration-300 ${variants[variant]} ${className}`}>
       {image && (
         <img
           src={image}
